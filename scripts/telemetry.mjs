@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // Renders the public telemetry panel for the Kaiser879 profile README.
 // Uses public GitHub API data only: the user's own public, non-fork repos.
 // Private repositories are never requested and never named.
@@ -125,7 +125,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" vi
   <text x="90" y="28" font-size="15" letter-spacing="0.3">
     <tspan fill="#c9d1d9">kaiser@arch</tspan><tspan fill="#6e7681">: ~/stats</tspan>
   </text>
-  <text x="936" y="28" font-size="14" text-anchor="end" fill="#484f58">public only Â· ${escape(USER)}</text>
+  <text x="936" y="28" font-size="14" text-anchor="end" fill="#484f58">public only / ${escape(USER)}</text>
 
   <text x="32" y="96" font-size="14" letter-spacing="0.6" fill="#6e7681">public / all time</text>
   <text x="470" y="96" font-size="14" letter-spacing="0.6" fill="#6e7681">languages / code only</text>
