@@ -28,10 +28,9 @@ KAISER:\> _
 
 ## `02 / PUBLIC TELEMETRY`
 
-<!-- These URLs must be populated by github-cool-readme before publication. -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kaiser879/Kaiser879/cards/summary-dark.svg" width="400" alt="GitHub contribution summary generated from public repository data.">
-  <img src="https://raw.githubusercontent.com/Kaiser879/Kaiser879/cards/languages-dark.svg" width="400" alt="Languages across public repositories, weighted by commits; not a proficiency rating.">
+  <img src="https://raw.githubusercontent.com/Kaiser879/Kaiser879/cards/summary-light.svg?v=1" width="400" alt="GitHub contribution summary generated from public repository data.">
+  <img src="https://raw.githubusercontent.com/Kaiser879/Kaiser879/cards/languages-light.svg?v=1" width="400" alt="Languages across public repositories, weighted by commits; not a proficiency rating.">
 </p>
 
 <p align="center">
