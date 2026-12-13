@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">KAISER://SYSTEM — a VGA workstation</title>
+  <desc id="desc">Original pixel art in an EGA blue, white, cyan, and yellow palette. A stepped cathedral skyline stands beneath square clouds and a pixel sun. A dark command panel reads: Kunal / Kaiser879; Linux, terminals, experiments; ready for input. Decorative menus are not interactive.</desc>
+  <style>
+    text { font-family: "Courier New", Courier, monospace; }
+    .cursor { animation: blink 1.4s step-end infinite; }
+    @keyframes blink { 0%, 65%, 100% { opacity: 1; } 66%, 99% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+  </style>
+  <defs>
+    <pattern id="sky-dither" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#5555FF"/>
+    </pattern>
+    <pattern id="stone" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 15H32M15 0V15" fill="none" stroke="#AAAAAA" stroke-width="1"/>
+    </pattern>
+    <g id="window">
+      <path d="M0 12H4V4H8V0H12V4H16V12H20V48H0Z" fill="#0000AA"/>
+      <path d="M8 12H12V40H8ZM4 24H16V28H4Z" fill="#55FFFF"/>
+    </g>
+    <g id="column">
+      <path d="M0 0H24V8H20V72H24V80H0V72H4V8H0Z" fill="#FFFFFF"/>
+      <path d="M16 8H20V72H16Z" fill="#AAAAAA"/>
+      <path d="M4 12H8V68H4Z" fill="#55FFFF"/>
+    </g>
+    <g id="cloud" fill="#55FFFF">
+      <path d="M0 16H24V8H48V0H88V8H112V16H136V24H0Z"/>
+      <path d="M24 32H112V36H24Z" fill="#5555FF"/>
+    </g>
+    <g id="pine">
+      <path d="M24 0H32V12H40V24H48V36H56V48H36V64H20V48H0V36H8V24H16V12H24Z" fill="#0000AA"/>
+      <path d="M24 12H32V24H24ZM16 28H24V36H16ZM8 40H16V44H8Z" fill="#55FFFF"/>
+    </g>
+  </defs>
+
+  <!-- Flat VGA window chrome; no external fonts or raster assets. -->
+  <g shape-rendering="crispEdges">
+    <path fill="#AAAAAA" d="M0 0H960V600H0Z"/>
+    <path fill="#FFFFFF" d="M0 0H960V4H4V600H0Z"/>
+    <path fill="#555555" d="M956 4H960V600H4V596H956Z"/>
+    <rect x="12" y="12" width="936" height="40" fill="#0000AA"/>
+    <rect x="24" y="23" width="22" height="18" fill="#FFFFFF"/>
+    <rect x="28" y="27" width="14" height="10" fill="#0000AA"/>
+    <path d="M844 24H866V40H844ZM876 24H898V40H876ZM908 24H930V40H908Z" fill="#AAAAAA"/>
+    <path d="M848 35H862M880 28H894V36H880ZM912 28L926 36M926 28L912 36" stroke="#0000AA" stroke-width="2"/>
+    <rect x="12" y="56" width="936" height="40" fill="#FFFFFF"/>
+    <rect x="12" y="100" width="936" height="336" fill="#0000AA"/>
+    <rect x="12" y="100" width="936" height="336" fill="url(#sky-dither)"/>
+  </g>
+  <g fill="#FFFFFF" font-size="24" font-weight="bold">
+    <text x="62" y="40">KAISER://SYSTEM</text>
+  </g>
+  <text x="30" y="84" fill="#0000AA" font-size="24">File / Build / Explore</text>
+  <text x="930" y="84" fill="#0000AA" font-size="24" text-anchor="end">VGA:16</text>
+  <text x="40" y="164" fill="#FFFFFF" font-size="58" font-weight="bold" letter-spacing="-2">A WORLD IN 16 COLORS.</text>
+
+  <!-- Original stepped-pixel landscape, drawn on a four-pixel grid. -->
+  <g shape-rendering="crispEdges">
+    <use href="#cloud" x="68" y="200"/>
+    <use href="#cloud" x="728" y="204"/>
+    <path d="M784 260H816V268H832V284H840V316H832V332H816V340H784V332H768V316H760V284H768V268H784Z" fill="#FFFF55"/>
+    <path d="M12 356H64V344H112V352H176V336H228V348H292V332H344V348H404V336H464V352H524V340H588V352H652V332H708V344H768V352H824V340H884V352H948V436H12Z" fill="#5555FF"/>
+    <!-- Low outer wings. -->
+    <path d="M260 328H700V404H260Z" fill="#AAAAAA"/>
+    <path d="M244 328H716V336H244ZM276 316H684V324H276Z" fill="#FFFFFF"/>
+    <path d="M276 344H684V404H276Z" fill="url(#stone)"/>
+    <!-- Paired bell towers and central stepped pediment. -->
+    <path d="M320 248H336V236H352V220H360V200H368V220H376V236H392V248H408V396H320Z" fill="#FFFFFF"/>
+    <path d="M552 248H568V236H584V220H592V200H600V220H608V236H624V248H640V396H552Z" fill="#FFFFFF"/>
+    <path d="M392 288H408V276H424V264H440V252H456V240H472V228H488V240H504V252H520V264H536V276H552V288H568V396H392Z" fill="#FFFFFF"/>
+    <path d="M392 288H408V276H424V264H440V252H456V240H472V228H488V240H504V252H520V264H536V276H552V288H568V300H392Z" fill="#55FFFF"/>
+    <path d="M412 288H548V292H412Z" fill="#0000AA"/>
+    <path d="M400 308H560V396H400Z" fill="url(#stone)"/>
+    <!-- Tower roof shadows, inset windows and clock-like rose window. -->
+    <path d="M320 252H408V260H320ZM552 252H640V260H552Z" fill="#AAAAAA"/>
+    <path d="M396 260H408V396H396ZM628 260H640V396H628Z" fill="#AAAAAA"/>
+    <use href="#window" x="340" y="272"/>
+    <use href="#window" x="372" y="272"/>
+    <use href="#window" x="572" y="272"/>
+    <use href="#window" x="604" y="272"/>
+    <path d="M468 260H492V268H500V284H492V292H468V284H460V268H468Z" fill="#0000AA"/>
+    <path d="M476 264H484V272H492V280H484V288H476V280H468V272H476Z" fill="#FFFF55"/>
+    <!-- Colonnade and deep entrance. -->
+    <path d="M424 316H536V396H424Z" fill="#0000AA"/>
+    <use href="#column" x="408" y="316"/>
+    <use href="#column" x="440" y="316"/>
+    <use href="#column" x="496" y="316"/>
+    <use href="#column" x="528" y="316"/>
+    <path d="M472 356H488V348H480V344H476V348H472ZM468 356H492V396H468Z" fill="#55FFFF"/>
+    <path d="M476 364H484V396H476Z" fill="#0000AA"/>
+    <path d="M316 336H412V344H316ZM548 336H644V344H548Z" fill="#55FFFF"/>
+    <use href="#window" x="340" y="348"/>
+    <use href="#window" x="372" y="348"/>
+    <use href="#window" x="572" y="348"/>
+    <use href="#window" x="604" y="348"/>
+    <!-- Foundations, terraces, and foreground. -->
+    <path d="M244 396H716V404H244ZM232 404H728V412H232ZM216 412H744V420H216Z" fill="#FFFFFF"/>
+    <path d="M244 404H716V408H244ZM232 412H728V416H232Z" fill="#AAAAAA"/>
+    <rect x="12" y="420" width="936" height="16" fill="#0000AA"/>
+    <path d="M384 420H576L600 436H360Z" fill="#55FFFF"/>
+    <path d="M480 420V436M384 428H588" stroke="#0000AA" stroke-width="4"/>
+    <use href="#pine" x="148" y="356"/>
+    <use href="#pine" x="92" y="372"/>
+    <use href="#pine" x="756" y="356"/>
+    <use href="#pine" x="812" y="372"/>
+    <path d="M36 424H148V428H36ZM812 424H924V428H812Z" fill="#55FFFF"/>
+    <!-- Black boot panel, bright bevel, and static-readable cursor. -->
+    <rect x="12" y="440" width="936" height="112" fill="#000000"/>
+    <path d="M12 440H948V444H16V552H12Z" fill="#555555"/>
+    <rect x="12" y="556" width="936" height="32" fill="#0000AA"/>
+    <rect class="cursor" x="844" y="517" width="16" height="8" fill="#FFFF55"/>
+  </g>
+  <text x="32" y="480" fill="#FFFF55" font-size="30" font-weight="bold">KUNAL / KAISER879</text>
+  <text x="32" y="526" fill="#FFFFFF" font-size="26">Linux. Terminals. Experiments.</text>
+  <text x="920" y="480" text-anchor="end" fill="#55FFFF" font-size="24">READY FOR INPUT</text>
+  <text x="804" y="526" fill="#FFFF55" font-size="26">&gt;</text>
+  <text x="30" y="580" fill="#FFFFFF" font-size="23">LOCAL ART / PUBLIC CODE</text>
+  <text x="930" y="580" text-anchor="end" fill="#55FFFF" font-size="23">EXPLORE BELOW</text>
+</svg>

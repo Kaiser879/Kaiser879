@@ -1,0 +1,85 @@
+name: Generate public profile cards
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - cool-readme.yml
+      - .github/workflows/cool-readme.yml
+
+permissions: {}
+
+concurrency:
+  group: public-profile-cards
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    if: github.repository == 'Kaiser879/Kaiser879' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # Needed only to commit the generated cards to the cards branch.
+    steps:
+      - name: Check out configuration
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Generate live public statistics
+        uses: pedrocatalao/github-cool-readme@07d475f7e02b7307af88f25becde3a38eb94315b
+        with:
+          token: ${{ github.token }}
+          config: cool-readme.yml
+          output: ${{ runner.temp }}/public-profile-cards
+
+      - name: Publish cards without rewriting history
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          GENERATED: ${{ runner.temp }}/public-profile-cards
+          PUBLISH: ${{ runner.temp }}/public-profile-publish
+        run: |
+          set -euo pipefail
+          # Refuse incomplete generation; publish SVGs only, never raw API snapshots.
+          for card in summary languages; do
+            for mode in light dark; do
+              test -s "$GENERATED/$card-$mode.svg"
+            done
+          done
+          authorization="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$authorization"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization"
+          unset GH_TOKEN authorization
+          git init --initial-branch=publication "$PUBLISH"
+          cd "$PUBLISH"
+          git remote add origin "https://github.com/$REPOSITORY.git"
+          # A failed network/auth request must not be mistaken for an absent branch.
+          remote_ref="$(git ls-remote --heads origin refs/heads/cards)"
+          if [[ -n "$remote_ref" ]]; then
+            git fetch --no-tags origin refs/heads/cards
+            git checkout -b cards FETCH_HEAD
+          else
+            git checkout --orphan cards
+          fi
+          for card in summary languages; do
+            for mode in light dark; do
+              cp "$GENERATED/$card-$mode.svg" "$card-$mode.svg"
+              git add -- "$card-$mode.svg"
+            done
+          done
+          if git diff --cached --quiet; then
+            echo "Cards are unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update public profile cards" \
+            -m "Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>"
+          # Normal push: a concurrent branch update is rejected, never overwritten.
+          git push origin HEAD:refs/heads/cards

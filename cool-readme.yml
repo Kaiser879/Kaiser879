@@ -1,0 +1,22 @@
+# Live GitHub API data only; no private-repository or member-organization counts.
+user: Kaiser879
+show:
+  - summary
+  - languages
+count:
+  private: false
+  orgs: false
+look:
+  style: oled
+  color: cyan
+  background: "#070720"
+  animations: true
+  border: false
+cards:
+  summary:
+    title: "SYSTEM STATUS / PUBLIC"
+    ring: github
+  languages:
+    title: "LANGUAGE MEMORY"
+    count: 6
+    other: true
