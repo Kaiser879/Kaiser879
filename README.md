@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/kaiser-system.svg" width="960" alt="KAISER://SYSTEM — an original blue-and-white VGA workstation with a pixel cathedral skyline and a ready command prompt.">
+  <img src="./assets/vim-session.svg" width="960" alt="A dark terminal: an ssh login to kaiser@arch, then vim open on a small Rust pane multiplexer, with a line-number gutter, a status line and a blinking cursor.">
 </p>
 
 # Kunal / Kaiser879
@@ -9,11 +9,11 @@ Linux tooling, terminal interfaces, Rust and Go projects — with occasional det
 [Portfolio / selected work](https://bykunal.runs-on.dev/#work) · [Public repositories](https://github.com/Kaiser879?tab=repositories)
 
 ```text
-KAISER:\> boot --profile
-[OK] mount /public/projects
-[OK] load terminal-first experiments
-[OK] leave room for curiosity
-KAISER:\> _
+kaiser@arch ~ % ./profile --short
+[ok] tools for the terminal, mostly in rust
+[ok] panes, scrollback, and other quality-of-life arguments
+[ok] web when the mood is right
+kaiser@arch ~ % _
 ```
 
 ## `01 / PROJECT DIRECTORY`
@@ -34,16 +34,5 @@ KAISER:\> _
 </p>
 
 <p align="center">
-  <img src="./assets/session-footer.svg" width="960" alt="End of directory. The prompt is yours.">
+  <img src="./assets/tmux-status.svg" width="960" alt="A tmux status bar with three windows and an idle shell prompt with a blinking cursor.">
 </p>
-
-<details>
-<summary>Display notes &amp; credits</summary>
-
-Visual tribute to Terry A. Davis and TempleOS. Original artwork; not affiliated.
-
-The blue-and-white VGA palette takes cues from [TempleOS](https://templeos.org/) and [omachy-templeos-theme](https://github.com/noisyloop/omachy-templeos-theme). The boot-log motif nods to [github-readme-terminal](https://github.com/x0rzavi/github-readme-terminal). Public stats are rendered by [github-cool-readme](https://github.com/pedrocatalao/github-cool-readme).
-
-[Sources and artwork notes](./SOURCES.md).
-
-</details>
