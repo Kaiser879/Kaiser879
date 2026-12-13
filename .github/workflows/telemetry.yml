@@ -57,5 +57,8 @@ jobs:
           git add -- assets/telemetry.svg
           git commit -m "Refresh public telemetry panel" \
             -m "Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>"
+          # main may have moved since the checkout; only the panel is in this commit.
+          git fetch --no-tags origin refs/heads/main
+          git rebase FETCH_HEAD
           # A normal push: a concurrent update is rejected rather than overwritten.
           git push origin "HEAD:refs/heads/main"
