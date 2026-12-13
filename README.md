@@ -4,7 +4,7 @@
 
 # Kunal / Kaiser879
 
-Linux tooling, terminal interfaces, Rust and Go projects — with occasional detours into the web.
+Linux tooling, terminal interfaces, Rust and Go projects, with occasional detours into the web.
 
 [Portfolio / selected work](https://bykunal.runs-on.dev/#work) · [Public repositories](https://github.com/Kaiser879?tab=repositories)
 
@@ -16,21 +16,20 @@ kaiser@arch ~ % ./profile --short
 kaiser@arch ~ % _
 ```
 
-## `01 / PROJECT DIRECTORY`
+## `01 / projects`
 
-| Open | What’s inside |
+| `repo` | `what it does` |
 | :--- | :--- |
 | **[weave](https://github.com/Kaiser879/weave)** | A scrolling terminal multiplexer for Linux and SSH, written in Rust. |
 | **[AirBlued](https://github.com/Kaiser879/AirBlued)** | Bluetooth in the terminal: a Rust TUI for Linux and BlueZ, built with ratatui and bluer. |
 | **[MeM](https://github.com/Kaiser879/MeM)** | Local-first file-content search in Go. SQLite FTS5, a Bubble Tea interface, and optional OCR. |
 | **[Linux-gaming-guide](https://github.com/Kaiser879/Linux-gaming-guide)** | Linux gaming notes: Steam, Proton, drivers, and CachyOS / Arch-focused examples. |
-| **[YourNextBinge](https://github.com/Kaiser879/YourNextBinge)** | India-focused movie discovery in TypeScript. Find what to watch — not a video player. |
+| **[YourNextBinge](https://github.com/Kaiser879/YourNextBinge)** | India-focused movie discovery in TypeScript. Find what to watch, not a video player. |
 
-## `02 / PUBLIC TELEMETRY`
+## `02 / stats`
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Kaiser879/Kaiser879/cards/summary-light.svg?v=1" width="400" alt="GitHub contribution summary generated from public repository data.">
-  <img src="https://raw.githubusercontent.com/Kaiser879/Kaiser879/cards/languages-light.svg?v=1" width="400" alt="Languages across public repositories, weighted by commits; not a proficiency rating.">
+  <img src="./assets/telemetry.svg" width="960" alt="A terminal panel with public GitHub telemetry: repository count, stars, followers, the year the account joined, the most starred repository, and the language split by each repository's primary language.">
 </p>
 
 <p align="center">

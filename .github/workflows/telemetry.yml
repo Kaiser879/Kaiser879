@@ -1,0 +1,61 @@
+name: Refresh public telemetry panel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/telemetry.mjs
+      - .github/workflows/telemetry.yml
+
+permissions: {}
+
+concurrency:
+  group: public-telemetry
+  cancel-in-progress: false
+
+jobs:
+  panel:
+    if: github.repository == 'Kaiser879/Kaiser879' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # Needed only to commit the regenerated panel.
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Render the panel from public data
+        run: node scripts/telemetry.mjs --out assets/telemetry.svg
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Commit the panel when it changed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Refuse an empty render, and publish only the panel, never raw API data.
+          test -s assets/telemetry.svg
+          if git diff --quiet -- assets/telemetry.svg; then
+            echo "Panel is unchanged."
+            exit 0
+          fi
+          authorization="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$authorization"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization"
+          unset GH_TOKEN authorization
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/telemetry.svg
+          git commit -m "Refresh public telemetry panel" \
+            -m "Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>"
+          # A normal push: a concurrent update is rejected rather than overwritten.
+          git push origin "HEAD:refs/heads/main"
